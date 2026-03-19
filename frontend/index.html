@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tasks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>My Tasks</h1>
+      <p class="subtitle">Keep track of what matters</p>
+    </header>
+    <main class="main-content">
+      <section class="add-task-section">
+        <h2>Add a Task</h2>
+        <form id="taskForm">
+          <div class="form-group">
+            <label for="taskTitle">Task Title</label>
+            <input type="text" id="taskTitle" placeholder="What to do..." maxlength="200" required>
+          </div>
+          <div class="form-group">
+            <label for="taskDescription">Notes (optional)</label>
+            <textarea id="taskDescription" placeholder="Add details..." rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Task</button>
+          <div id="errorMessage" class="error-message"></div>
+        </form>
+      </section>
+
+      <section class="tasks-section">
+        <div class="tasks-header">
+          <h2>Your Tasks</h2>
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="pending">Pending</button>
+            <button class="filter-btn" data-filter="done">Done</button>
+          </div>
+        </div>
+        <div id="tasksContainer" class="tasks-list"></div>
+      </section>
+    </main>
+    <footer class="footer"><p>Simple & personal task tracker</p></footer>
+  </div>
+
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Edit Task</h2>
+      <form id="editForm">
+        <div class="form-group">
+          <label for="editTaskTitle">Task Title</label>
+          <input type="text" id="editTaskTitle" required>
+        </div>
+        <div class="form-group">
+          <label for="editTaskDescription">Notes</label>
+          <textarea id="editTaskDescription" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="editTaskStatus">Status</label>
+          <select id="editTaskStatus">
+            <option value="pending">Pending</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+        <div class="modal-buttons">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

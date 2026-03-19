@@ -1,0 +1,1 @@
+A simple task management application that allows users to create, edit, delete, and organize tasks with status tracking. Built with Node.js, Express, SQLite on the backend and HTML, CSS, JavaScript on the frontend.
